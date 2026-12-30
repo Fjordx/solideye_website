@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="SolidEyeStudio" />
+    <meta name="robots" content="index,follow" />
+    <meta name="description"
+        content="I am SolidEye, a FPV-Drone pilot that is dedicated to get the perfect shot. My expertise covers a broad range of media and techniques, like indoor, chasing and live action flying." />
+
+    <meta property="og:title" content="SolidEye" />
+    <meta property="og:description"
+        content="I am SolidEye, a FPV-Drone pilot that is dedicated to get the perfect shot. My expertise covers a broad range of media and techniques, like indoor, chasing and live action flying." />
+    <meta property="og:url" content="https://solideye.at/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://solideye.at/share.png" />
+    <link href="https://solideye.at/favicon.png" rel="shortcut icon" />
+
+    <title>SolidEye</title>
+
+    <style>
+        html,
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .header img {
+            max-width: 100%;
+            height: auto;
+            max-height: 200px;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .video-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .video-frame {
+            width: 100%;
+            aspect-ratio: 8 / 7;
+            border-radius: 5%;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            transition: box-shadow 0.3s ease-in-out;
+            margin-bottom: 20px;
+        }
+
+        .video-frame:hover {
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        .video-frame video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            background: #000;
+        }
+
+        .switch-container {
+            color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 0;
+            gap: 10px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #888;
+            transition: 0.4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        .text-container {
+            width: 100%;
+            color: #f0f0f0;
+            font-size: 1.3rem;
+            line-height: 1.2;
+            padding: 20px;
+            background-color: transparent;
+        }
+
+        .contact {
+            padding: 20px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        .about {
+            padding: 20px;
+            margin-bottom: 20px;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .contact a,
+        .about a {
+            color: #696969;
+            font-size: 30px;
+        }
+
+        @media (min-width: 900px) {
+            .main-content {
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 70px;
+            }
+
+            .video-container {
+                width: 420px;
+                max-width: 420px;
+                flex-shrink: 0;
+            }
+
+            .text-container {
+                width: 480px;
+                max-width: 480px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+            <a href="https://solideye.at">
+                <img src="https://solideye.at/header1.png" alt="Solideye">
+            </a>
+        </div>
+
+        <div class="main-content">
+
+            <div class="video-container">
+                <div class="video-frame">
+                    <video
+                        id="mainvideo"
+                        loop
+                        autoplay
+                        muted
+                        playsinline
+                        webkit-playsinline
+                        preload="auto"
+                        poster="https://solideye.at/share.png"
+                    >
+                        <source
+                            id="videoSourceH264"
+                            src="mastery87-h264.mp4"
+                            type='video/mp4; codecs="avc1.640028, mp4a.40.2"'
+                        >
+                        <source
+                            id="videoSourceAv1"
+                            src="https://solideye.at/mastery87.mp4"
+                            type='video/mp4; codecs="av01.0.08M.08, mp4a.40.2"'
+                        >
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <div class="switch-container">
+                    <span class="label">Outdoor</span>
+                    <label class="switch">
+                        <input type="checkbox" id="videoSwitch">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="label">Indoor</span>
+                </div>
+            </div>
+
+            <div class="text-container">
+                <p>
+                    I'm Fabio, a FPV-Drone pilot from the alps who is dedicated to imagine shots and execute them on a
+                    high level.<br><br>
+                    In or outdoor, social media or bmcc, live transmission from the drone - tried and tested - nothing is impossible.
+                </p>
+                <p>Located in Innsbruck, Austria.</p>
+            </div>
+
+        </div>
+
+        <div class="contact">
+            <b>
+                <a href="mailto:fabio@solideye.at?subject=Requesting%20Footage">
+                    Contact me by mail<br>
+                </a>
+            </b>
+        </div>
+
+        <div class="about">
+            <b>
+                <a href="https://solideye.at/about.html">
+                    About<br>
+                </a>
+            </b>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const video = document.getElementById('mainvideo');
+            const videoSourceH264 = document.getElementById('videoSourceH264');
+            const videoSourceAv1 = document.getElementById('videoSourceAv1');
+            const switchInput = document.getElementById('videoSwitch');
+
+            const videos = {
+                mastery: {
+                    h264: "mastery87-h264.mp4",
+                    av1: "https://solideye.at/mastery87.mp4"
+                },
+                indoor: {
+                    h264: "indoor87-h264.mp4",
+                    av1: "https://solideye.at/indoor87.mp4"
+                }
+            };
+
+            function playVideo() {
+                video.defaultMuted = true;
+                video.muted = true;
+                video.setAttribute('muted', '');
+                video.setAttribute('playsinline', '');
+                video.setAttribute('webkit-playsinline', '');
+                video.playsInline = true;
+
+                const playPromise = video.play();
+
+                if (playPromise !== undefined) {
+                    playPromise.catch(function (error) {
+                        console.log('Video play failed:', error);
+                    });
+                }
+            }
+
+            function loadVideo(videoSources) {
+                video.pause();
+                videoSourceH264.src = videoSources.h264;
+                videoSourceAv1.src = videoSources.av1;
+                video.load();
+                playVideo();
+            }
+
+            switchInput.addEventListener('change', function () {
+                loadVideo(this.checked ? videos.indoor : videos.mastery);
+            });
+
+            video.addEventListener('click', function () {
+                video.muted = !video.muted;
+
+                if (video.muted) {
+                    video.setAttribute('muted', '');
+                } else {
+                    video.removeAttribute('muted');
+                }
+
+                const playPromise = video.play();
+
+                if (playPromise !== undefined) {
+                    playPromise.catch(function (error) {
+                        console.log('Click play failed:', error);
+                    });
+                }
+            });
+
+            video.addEventListener('error', function () {
+                console.log('Video error:', video.error);
+                console.log('Current video source:', video.currentSrc);
+            });
+
+            playVideo();
+
+            document.addEventListener('touchstart', function () {
+                playVideo();
+            }, { once: true });
+        });
+    </script>
+
+</body>
+
+</html>
